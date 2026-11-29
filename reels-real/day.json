@@ -1,15 +1,41 @@
 {
- "date": "2026-11-29",
- "style": "card",
+ "date": "2026-11-30",
+ "style": "split",
  "release": false,
- "hook": "Ofis köçür?",
+ "hook": "Divan keçmir?",
  "lines": [
-  ["Kompüterlər", "ayrıca qablanır."],
-  ["Hər qovluq", "öz qutusunda."],
-  ["Həftə sonu köç,", "iş dayanmır"]
+  [
+   "Divan, kreslo",
+   "diqqətlə bükülür."
+  ],
+  [
+   "Dar dəhliz də",
+   "problem deyil."
+  ],
+  [
+   "Divan yerində,",
+   "cızıqsız"
+  ]
  ],
- "final": ["Yeni ofis,", "eyni ritm"],
- "cover": ["İş yeri köçür?", "Masadan masaya"],
- "prefer": ["office", "office boxes", "office moving", "desk", "computer", "packing boxes", "carrying boxes", "taping boxes", "hand truck"],
- "caption": "Ofisiniz köçür, işiniz dayanmasın! 🏢🚚\n\nYük.az kompüterləri, masaları və sənədləri diqqətlə paketləyir, yükləyir və yeni ofisə çatdırır. 7/24 işlədiyimiz üçün köçü həftə sonu və ya axşam saatlarında da planlaşdıra bilərsiniz. ✅\n\n🛡️ Hər daşınma pulsuz sığortalıdır\n🕐 7/24 – istənilən gün və saatda xidmətinizdəyik\n💰 Qiymət əvvəlcədən razılaşdırılır, əlavə ödəniş yoxdur\n📍 Bakı, Sumqayıt, Gəncə və bütün Azərbaycan üzrə\n\nYükünüz bizə əmanət! 🧡\n\n📞 Pulsuz qiymət təklifi üçün zəng edin və ya WhatsApp-da yazın: 050 209 62 99\n🌐 yuk.az\n\n#yükaz #yükdaşıma #köçmə #evdaşınması #ofisdaşınması #baki #azerbaijan #yükdaşımaxidməti #evakuasiya #sumqayıt #gəncə"
+ "final": [
+  "Divan hazır,",
+  "oturun!"
+ ],
+ "cover": [
+  "Divanın sığmır?",
+  "Bükək, daşıyaq"
+ ],
+ "prefer": [
+  "sofa",
+  "couch",
+  "furniture",
+  "carrying furniture",
+  "wrapping furniture",
+  "armchair",
+  "moving furniture",
+  "carrying",
+  "hand truck",
+  "van"
+ ],
+ "caption": "Divan, kreslo və ya yumşaq künc? Ehtiyatla bükür, daşıyırıq! 🛋️🚚\n\nYük.az divan, kreslo və yumşaq künclərinizi diqqətlə paketləyir, dar qapı və pilləkənlərdən ehtiyatla keçirib yeni ünvana çatdırır. Təlimli yükdaşıyanlarımız hər detalın qayğısına qalır. ✅\n\n🛡️ Hər daşınma pulsuz sığortalıdır\n🕐 7/24 – istənilən gün və saatda xidmətinizdəyik\n💰 Qiymət əvvəlcədən razılaşdırılır, əlavə ödəniş yoxdur\n📍 Bakı, Sumqayıt, Gəncə və bütün Azərbaycan üzrə\n\nYükünüz bizə əmanət! 🧡\n\n📞 Pulsuz qiymət təklifi üçün zəng edin və ya WhatsApp-da yazın: 050 209 62 99\n🌐 yuk.az\n\n#yükaz #yükdaşıma #köçmə #evdaşınması #ofisdaşınması #baki #azerbaijan #yükdaşımaxidməti #evakuasiya #sumqayıt #gəncə"
 }
