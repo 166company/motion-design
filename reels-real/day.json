@@ -1,15 +1,15 @@
 {
- "date": "2026-12-01",
- "style": "card",
+ "date": "2026-12-02",
+ "style": "split",
  "release": false,
- "hook": "Ofis köçür?",
+ "hook": "Divan köçür?",
  "lines": [
-  ["Kompüterlər", "ayrıca qablanır."],
-  ["Sənəd, qovluq", "qutulara yığılır."],
-  ["Masa, kreslo,", "yeni ofisdə"]
+  ["Divan, kreslo,", "bükülüb qorunur."],
+  ["Dar qapı da", "problem deyil."],
+  ["Furqona qədər", "təlimli əllərlə"]
  ],
- "final": ["Yeni ofis,", "iş başı!"],
- "cover": ["Ofisini köçürürsən?", "Komanda bizdən"],
- "prefer": ["office", "office moving", "office boxes", "desk", "computer", "packing", "taping", "carrying", "hand truck", "van"],
- "caption": "Ofisiniz köçür? Masadan sənədə qədər hər şeyi biz daşıyırıq! 🏢🖥️\n\nYük.az ofis mebelinizi, kompüter və sənədlərinizi diqqətlə paketləyir, yükləyir və yeni ofisə çatdırır. Təlimli yükdaşıyanlarımız istədiyiniz gün və saatda işə başlayır. ✅\n\n🛡️ Hər daşınma pulsuz sığortalıdır\n🕐 7/24 – istənilən gün və saatda xidmətinizdəyik\n💰 Qiymət əvvəlcədən razılaşdırılır, əlavə ödəniş yoxdur\n📍 Bakı, Sumqayıt, Gəncə və bütün Azərbaycan üzrə\n\nYükünüz bizə əmanət! 🧡\n\n📞 Pulsuz qiymət təklifi üçün zəng edin və ya WhatsApp-da yazın: 050 209 62 99\n🌐 yuk.az\n\n#yükaz #yükdaşıma #köçmə #evdaşınması #ofisdaşınması #baki #azerbaijan #yükdaşımaxidməti #evakuasiya #sumqayıt #gəncə"
+ "final": ["Divan sizin,", "qayğı bizim"],
+ "cover": ["Divanı necə daşıyım?", "Bizə həvalə et"],
+ "prefer": ["sofa", "couch", "armchair", "carrying furniture", "furniture", "wrapping", "carrying", "van", "moving"],
+ "caption": "Divan, kreslo və ya yumşaq mebel köçür? Yük.az ilə rahat daşıyın! 🛋️🚚\n\nYük.az yumşaq mebelinizi diqqətlə bükür, yükləyir və yeni ünvana çatdırır. Təlimli yükdaşıyanlarımız dar qapı və pilləkəndə belə ehtiyatla işləyir. ✅\n\n🛡️ Hər daşınma pulsuz sığortalıdır\n🕐 7/24 – istənilən gün və saatda xidmətinizdəyik\n💰 Qiymət əvvəlcədən razılaşdırılır, əlavə ödəniş yoxdur\n📍 Bakı, Sumqayıt, Gəncə və bütün Azərbaycan üzrə\n\nYükünüz bizə əmanət! 🧡\n\n📞 Pulsuz qiymət təklifi üçün zəng edin və ya WhatsApp-da yazın: 050 209 62 99\n🌐 yuk.az\n\n#yükaz #yükdaşıma #köçmə #evdaşınması #ofisdaşınması #baki #azerbaijan #yükdaşımaxidməti #evakuasiya #sumqayıt #gəncə"
 }
