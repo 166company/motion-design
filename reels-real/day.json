@@ -1,15 +1,15 @@
 {
- "date": "2026-12-02",
- "style": "split",
+ "date": "2026-12-04",
+ "style": "card",
  "release": false,
- "hook": "Divan köçür?",
+ "hook": "İş dayanmasın",
  "lines": [
-  ["Divan, kreslo,", "bükülüb qorunur."],
-  ["Dar qapı da", "problem deyil."],
-  ["Furqona qədər", "təlimli əllərlə"]
+  ["Masalar,", "rəflər, qovluqlar"],
+  ["Hər qutu", "etiketlə bağlanır."],
+  ["Yeni ofisdə", "hər şey yerində"]
  ],
- "final": ["Divan sizin,", "qayğı bizim"],
- "cover": ["Divanı necə daşıyım?", "Bizə həvalə et"],
- "prefer": ["sofa", "couch", "armchair", "carrying furniture", "furniture", "wrapping", "carrying", "van", "moving"],
- "caption": "Divan, kreslo və ya yumşaq mebel köçür? Yük.az ilə rahat daşıyın! 🛋️🚚\n\nYük.az yumşaq mebelinizi diqqətlə bükür, yükləyir və yeni ünvana çatdırır. Təlimli yükdaşıyanlarımız dar qapı və pilləkəndə belə ehtiyatla işləyir. ✅\n\n🛡️ Hər daşınma pulsuz sığortalıdır\n🕐 7/24 – istənilən gün və saatda xidmətinizdəyik\n💰 Qiymət əvvəlcədən razılaşdırılır, əlavə ödəniş yoxdur\n📍 Bakı, Sumqayıt, Gəncə və bütün Azərbaycan üzrə\n\nYükünüz bizə əmanət! 🧡\n\n📞 Pulsuz qiymət təklifi üçün zəng edin və ya WhatsApp-da yazın: 050 209 62 99\n🌐 yuk.az\n\n#yükaz #yükdaşıma #köçmə #evdaşınması #ofisdaşınması #baki #azerbaijan #yükdaşımaxidməti #evakuasiya #sumqayıt #gəncə"
+ "final": ["Ofis köçü,", "planla"],
+ "cover": ["Ofisi necə köçürək?", "Planlı keçid"],
+ "prefer": ["office", "office moving", "desk", "boxes", "packing", "taping", "carrying", "hand truck", "van", "moving"],
+ "caption": "Ofis köçü işinizi dayandırmasın! 🏢📦\n\nYük.az ofisinizin masalarını, rəflərini və sənədlərini qutulara yığır, diqqətlə yükləyir və yeni ünvana çatdırır. Siz işinizə davam edin, köçü təlimli yükdaşıyanlarımıza həvalə edin. ✅\n\n🛡️ Hər daşınma pulsuz sığortalıdır\n🕐 7/24 – istənilən gün və saatda xidmətinizdəyik\n💰 Qiymət əvvəlcədən razılaşdırılır, əlavə ödəniş yoxdur\n📍 Bakı, Sumqayıt, Gəncə və bütün Azərbaycan üzrə\n\nYükünüz bizə əmanət! 🧡\n\n📞 Pulsuz qiymət təklifi üçün zəng edin və ya WhatsApp-da yazın: 050 209 62 99\n🌐 yuk.az\n\n#yükaz #yükdaşıma #köçmə #evdaşınması #ofisdaşınması #baki #azerbaijan #yükdaşımaxidməti #evakuasiya #sumqayıt #gəncə"
 }
