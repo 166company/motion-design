@@ -1,15 +1,37 @@
 {
- "date": "2026-12-10",
- "style": "editorial",
+ "date": "2026-12-11",
+ "style": "bold_bar",
  "release": false,
- "hook": "Dost köməyi?",
+ "hook": "Sumqayıta?",
  "lines": [
-  ["Dostlar gəlsin", "çay süfrəsinə."],
-  ["Ağır qutular", "bizim üzərimizdə."],
-  ["Yeni evdə", "ilk çay sizdən"]
+  [
+   "Qapıdan qapıya",
+   "bir komanda ilə."
+  ],
+  [
+   "Qutular bağlı,",
+   "mebel bükülü."
+  ],
+  [
+   "Şəhər dəyişir,",
+   "qayğı eyni"
+  ]
  ],
- "final": ["Yük bizə,", "kef sizə"],
- "cover": ["Dostları yormayın", "Köç bizlik işdir"],
- "prefer": ["moving", "boxes", "carrying", "packing"],
- "caption": "Köçdə dostları yormayın, yükü bizə həvalə edin! ☕📦\n\nYük.az ilə köç günü dostlarınız köməyə yox, yeni evinizə çaya gəlsin. Təlimli yükdaşıyanlarımız əşyalarınızı diqqətlə paketləyir, yükləyir və ünvana çatdırır. ✅\n\n🛡️ Hər daşınma pulsuz sığortalıdır\n🕐 7/24 – istənilən gün və saatda xidmətinizdəyik\n💰 Qiymət əvvəlcədən razılaşdırılır, əlavə ödəniş yoxdur\n📍 Bakı, Sumqayıt, Gəncə və bütün Azərbaycan üzrə\n\nYükünüz bizə əmanət! 🧡\n\n📞 Pulsuz qiymət təklifi üçün zəng edin və ya WhatsApp-da yazın: 050 209 62 99\n🌐 yuk.az\n\n#yükaz #yükdaşıma #köçmə #evdaşınması #ofisdaşınması #baki #azerbaijan #yükdaşımaxidməti #evakuasiya #sumqayıt #gəncə"
+ "final": [
+  "Şəhər yeni,",
+  "yük salamat"
+ ],
+ "cover": [
+  "Şəhər dəyişirsən?",
+  "Qapıdan qapıya"
+ ],
+ "prefer": [
+  "moving",
+  "movers",
+  "van",
+  "truck",
+  "carrying",
+  "packing"
+ ],
+ "caption": "Bakıdan Sumqayıta və ya Gəncəyə köç? Qapıdan qapıya çatdırırıq! 🗺️📦\n\nYük.az ilə şəhər dəyişmək ev dəyişmək qədər rahatdır. Təlimli yükdaşıyanlarımız əşyalarınızı paketləyir, yükləyir və yeni ünvanınıza çatdırır. ✅\n\n🛡️ Hər daşınma pulsuz sığortalıdır\n🕐 7/24 – istənilən gün və saatda xidmətinizdəyik\n💰 Qiymət əvvəlcədən razılaşdırılır, əlavə ödəniş yoxdur\n📍 Bakı, Sumqayıt, Gəncə və bütün Azərbaycan üzrə\n\nYükünüz bizə əmanət! 🧡\n\n📞 Pulsuz qiymət təklifi üçün zəng edin və ya WhatsApp-da yazın: 050 209 62 99\n🌐 yuk.az\n\n#yükaz #yükdaşıma #köçmə #evdaşınması #ofisdaşınması #baki #azerbaijan #yükdaşımaxidməti #evakuasiya #sumqayıt #gəncə"
 }
