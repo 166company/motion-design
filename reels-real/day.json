@@ -1,15 +1,15 @@
 {
- "date": "2026-12-12",
- "style": "split",
+ "date": "2026-12-13",
+ "style": "card",
  "release": false,
- "hook": "Qışda köç?",
+ "hook": "Kim daşıyır?",
  "lines": [
-  ["Soyuq hava,", "isti qayğı ilə."],
-  ["Mebel örtülür,", "qutular bağlanır."],
-  ["Mövsüm fərqli,", "qayğı eyni"]
+  ["Peşəkar heyət,", "hər addım planla."],
+  ["Ehtiyatla", "bükür və yükləyir."],
+  ["Ünvanınıza", "salamat çatdırır"]
  ],
- "final": ["Qış soyuq,", "köç rahat"],
- "cover": ["Qışda köçmək olar?", "Biz hazırıq"],
- "prefer": ["moving", "packing", "wrapping", "furniture", "boxes", "carrying", "van", "taping"],
- "caption": "Qışda köçmək çətin görünür? Yük.az ilə hər mövsüm rahatdır! ❄️📦\n\nSoyuq və yağışlı havada da əşyalarınız diqqətlə paketlənir, yüklənir və yeni ünvana çatdırılır. Təlimli yükdaşıyanlarımız hər addımda yanınızdadır. ✅\n\n🛡️ Hər daşınma pulsuz sığortalıdır\n🕐 7/24 – istənilən gün və saatda xidmətinizdəyik\n💰 Qiymət əvvəlcədən razılaşdırılır, əlavə ödəniş yoxdur\n📍 Bakı, Sumqayıt, Gəncə və bütün Azərbaycan üzrə\n\nYükünüz bizə əmanət! 🧡\n\n📞 Pulsuz qiymət təklifi üçün zəng edin və ya WhatsApp-da yazın: 050 209 62 99\n🌐 yuk.az\n\n#yükaz #yükdaşıma #köçmə #evdaşınması #ofisdaşınması #baki #azerbaijan #yükdaşımaxidməti #evakuasiya #sumqayıt #gəncə"
+ "final": ["Peşəkar əl,", "rahat köç"],
+ "cover": ["Yükünü kim daşıyacaq?", "Peşəkar komanda"],
+ "prefer": ["carrying", "movers", "team", "wrapping", "furniture", "hand truck", "loading", "boxes"],
+ "caption": "Əşyalarınız peşəkar əllərə əmanətdir! 💪📦\n\nTəlimli yükdaşıyanlarımız hər əşyanı ehtiyatla bükür, yükləyir və yeni ünvana salamat çatdırır. Köç gününüz planlı və sakit keçir. ✅\n\n🛡️ Hər daşınma pulsuz sığortalıdır\n🕐 7/24 – istənilən gün və saatda xidmətinizdəyik\n💰 Qiymət əvvəlcədən razılaşdırılır, əlavə ödəniş yoxdur\n📍 Bakı, Sumqayıt, Gəncə və bütün Azərbaycan üzrə\n\nYükünüz bizə əmanət! 🧡\n\n📞 Pulsuz qiymət təklifi üçün zəng edin və ya WhatsApp-da yazın: 050 209 62 99\n🌐 yuk.az\n\n#yükaz #yükdaşıma #köçmə #evdaşınması #ofisdaşınması #baki #azerbaijan #yükdaşımaxidməti #evakuasiya #sumqayıt #gəncə"
 }
