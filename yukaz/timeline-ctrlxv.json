@@ -1,0 +1,53 @@
+{
+  "fps": 60,
+  "duration": 15,
+  "s1": {
+    "head": 0.25,
+    "sub": 0.75,
+    "cursorIn": 1.15,
+    "dragStart": 1.5,
+    "dragEnd": 2.3,
+    "exit": 2.6
+  },
+  "s2": {
+    "keys": 2.45,
+    "ctrl": 2.7,
+    "key": 2.9,
+    "release": 3.25,
+    "head": 2.85,
+    "truckIn": 2.55,
+    "truckStop": 3.3,
+    "cut": 3.1,
+    "keysOut": 4.0,
+    "exit": 4.15
+  },
+  "s3": {
+    "head": 4.55,
+    "pan": 4.3,
+    "panEnd": 5.85,
+    "exit": 5.95
+  },
+  "s4": {
+    "keys": 5.8,
+    "ctrl": 6.05,
+    "key": 6.25,
+    "release": 6.6,
+    "head": 6.4,
+    "paste": 6.45,
+    "keysOut": 7.6,
+    "truckOut": 7.85,
+    "exit": 8.3
+  },
+  "s5": {
+    "curtain": 8.45,
+    "curtainEnd": 9.35,
+    "lockup": 9.45,
+    "l1": 9.65,
+    "l2": 9.9,
+    "l3": 10.15,
+    "slogan": 10.75,
+    "pill": 11.15,
+    "cta": 11.45,
+    "footer": 11.7
+  }
+}

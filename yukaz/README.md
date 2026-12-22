@@ -29,3 +29,14 @@ Brauzer yoxdursa: `REMOTION_BROWSER=/path/to/chrome`.
 
 ## Brend
 Narıncı `#FF4C00`, boz `#4A4A4A`, tünd fon. Başlıq: Unbounded (bütün Azərbaycan hərfləri, Ə daxil), mətn: Inter, rəqəmlər: JetBrains Mono. Ekranda yalnız icazəli faktlar: 050 209 62 99, 7/24, pulsuz sığorta, qiymət əvvəlcədən, Bakı daxili 20 AZN-dən, Bakı · Sumqayıt · Gəncə, "Yükünüz bizə əmanət!".
+
+## 3D: "Kəs. Daşı. Yapışdır." (`sims/yukaz-ctrlxv`)
+three.js səhnəsi, `sims/` pipeline-ı ilə kadr-kadr çəkilir.
+```bash
+node sims/build.mjs yukaz-ctrlxv
+node sims/capture.mjs yukaz-ctrlxv --size 1080x1920 --dpr 1 --out out/sims/silent.mp4
+node sims/capture.mjs yukaz-ctrlxv --size 1080x1920 --dpr 1 --config sims/yukaz-ctrlxv/cover.json --still 8.2 --out out/cover.png
+python3 -m sfx sfx/cues/yukaz_ctrlxv3d.py   # klaviatura, mühərrik, karton (foley)
+```
+Musiqi: Mixkit 860 (`reels-library` branch-i), 28.39-cu saniyədən, foley altında −9 dB.
+İşıq: Neutral tone mapping saxlanmalıdır, ACES brend narıncısını ağardır.

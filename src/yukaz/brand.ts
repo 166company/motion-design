@@ -55,3 +55,28 @@ export const useBrandFonts = () => {
     ]).then(() => continueRender(handle));
   }, [handle]);
 };
+
+/** Light, paper-like palette for illustrated pieces. Brand orange/grey stay the anchors. */
+export const LC = {
+  bg: '#F7F4EF',
+  paper: '#FFFFFF',
+  ink: '#161514',
+  inkDim: 'rgba(22,21,20,0.62)',
+  muted: 'rgba(22,21,20,0.40)',
+  line: 'rgba(22,21,20,0.10)',
+  orange: '#FF4C00',
+  orangeHi: '#FF7A3D',
+  grey: '#4A4A4A',
+  greyLo: '#3A3938',
+  ghost: '#C4BCB1',
+  wallA: '#ECE6DE',
+  floorA: '#D9C9B5',
+  wallB: '#FBE8DC',
+  floorB: '#E9D6C0',
+  kraft: '#C99C6C',
+  kraftLo: '#AC8053',
+  leaf: '#2E5B4E',
+  leafHi: '#3F7565',
+  glass: '#DCE7EA',
+  cream: '#F6F3EE',
+};

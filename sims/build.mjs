@@ -49,6 +49,17 @@ for (const name of names) {
   });
   const js = res.outputFiles[0].text.replace(/<\/script/g, '<\\/script');
   const css = fs.existsSync(path.join(dir, 'style.css')) ? fs.readFileSync(path.join(dir, 'style.css'), 'utf8') : '';
+  // Optional extra fonts: sims/<name>/fonts.json = [{family, file (repo-relative), weight, range?}]
+  const extra = fs.existsSync(path.join(dir, 'fonts.json'))
+    ? JSON.parse(fs.readFileSync(path.join(dir, 'fonts.json'), 'utf8'))
+        .map((f) => {
+          const b64 = fs.readFileSync(path.join(ROOT, f.file)).toString('base64');
+          const fmt = f.file.endsWith('.woff2') ? 'woff2' : 'truetype';
+          const mime = f.file.endsWith('.woff2') ? 'font/woff2' : 'font/ttf';
+          return `@font-face{font-family:'${f.family}';font-weight:${f.weight};font-style:normal;font-display:block;src:url(data:${mime};base64,${b64}) format('${fmt}');${f.range ? `unicode-range:${f.range};` : ''}}`;
+        })
+        .join('\n')
+    : '';
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -57,6 +68,7 @@ for (const name of names) {
 <title>${name}</title>
 <style>
 ${FONTS}
+${extra}
 ${KIT_CSS}
 ${css}
 </style>
