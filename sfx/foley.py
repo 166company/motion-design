@@ -144,3 +144,76 @@ def cloth(dur):
     n = int(dur * SR)
     nz = bandnoise(n, lambda k: 700 + 900 * math.sin(math.pi * k / n), q=0.9)
     return [nz[k] * math.sin(math.pi * k / n) ** 1.5 * (0.7 + 0.3 * math.sin(k / SR * 2 * math.pi * 14)) * 1.5 for k in range(n)]
+
+
+def tape_rip(dur=0.45):
+    """Packing tape pulled off the roll: stick-slip crackle over a gritty band of noise."""
+    n = int(dur * SR)
+    nz = bandnoise(n, lambda k: 2600 + 900 * math.sin(k / SR * 9), q=0.5)
+    out = []
+    crack = 0.0
+    for k in range(n):
+        if random.random() < 0.012:
+            crack = random.uniform(0.6, 1.4)
+        crack *= 0.985
+        env = math.sin(math.pi * k / n) ** 0.6
+        out.append(nz[k] * env * (0.5 + crack) * 1.3)
+    return out
+
+
+def van_thud(weight=1.0):
+    """Load landing on a van's cargo floor: cardboard thump plus a hollow sheet-metal boom."""
+    n = int(0.6 * SR)
+    box = cardboard(weight)
+    f = random.uniform(62, 74)
+    pan_ring = bandnoise(n, lambda k: 420, q=0.18)
+    out = []
+    for k in range(n):
+        tt = k / SR
+        s = box[k] * 0.8 if k < len(box) else 0.0
+        s += math.sin(2 * math.pi * f * tt + 0.3 * math.sin(2 * math.pi * 3 * tt)) * math.exp(-tt / 0.16) * 0.7 * weight
+        s += pan_ring[k] * math.exp(-tt / 0.09) * 0.5
+        out.append(math.tanh(1.2 * s))
+    return out
+
+
+def latch():
+    """Front door closing: soft wooden thump, then a metal latch tongue snapping home."""
+    n = int(0.4 * SR)
+    wood = wood_tap(170)
+    clk = bandnoise(n, lambda k: 5200, q=0.35)
+    out = []
+    for k in range(n):
+        tt = k / SR
+        s = (wood[k] if k < len(wood) else 0.0) * 0.9
+        t2 = tt - 0.07
+        if t2 > 0:
+            s += clk[k] * math.exp(-t2 / 0.0018) * 1.5
+            s += math.sin(2 * math.pi * 2350 * t2) * math.exp(-t2 / 0.03) * 0.12
+        t3 = tt - 0.095
+        if t3 > 0:
+            s += clk[k] * math.exp(-t3 / 0.0012) * 0.8
+        out.append(s)
+    return out
+
+
+def switch_click():
+    """Wall light switch: a two-stage rocker clack, dry and close."""
+    n = int(0.06 * SR)
+    nz = bandnoise(n, lambda k: 3000, q=0.45)
+    out = []
+    for k in range(n):
+        tt = k / SR
+        s = nz[k] * math.exp(-tt / 0.0015) * 1.6
+        if tt > 0.012:
+            s += nz[k] * math.exp(-(tt - 0.012) / 0.002) * 1.1
+        out.append(s)
+    return out
+
+
+def passby(dur=0.5):
+    """Car passing a roadside tree: short doppler-ish rush of air through leaves."""
+    n = int(dur * SR)
+    nz = bandnoise(n, lambda k: 1800 - 1100 * k / n, q=0.7)
+    leaf = bandnoise(n, lambda k: 6000, q=0.6)
+    return [(nz[k] + 0.25 * leaf[k]) * math.sin(math.pi * k / n) ** 2 for k in range(n)]
