@@ -217,3 +217,160 @@ def passby(dur=0.5):
     nz = bandnoise(n, lambda k: 1800 - 1100 * k / n, q=0.7)
     leaf = bandnoise(n, lambda k: 6000, q=0.6)
     return [(nz[k] + 0.25 * leaf[k]) * math.sin(math.pi * k / n) ** 2 for k in range(n)]
+
+
+# ---------- claw machine (yukaz-pence) ----------
+
+def _metal_ring(n, freqs, decay, amp=1.0):
+    """Inharmonic struck-metal partials excited by a noise burst (sounds like a small steel part)."""
+    exc = bandnoise(n, lambda k: 6000, q=0.4)
+    out = []
+    for k in range(n):
+        tt = k / SR
+        s = exc[k] * math.exp(-tt / 0.0015) * 1.2
+        for i, f in enumerate(freqs):
+            s += math.sin(2 * math.pi * f * tt + i) * math.exp(-tt / (decay / (1 + 0.6 * i))) * (0.25 / (1 + i * 0.5))
+        out.append(s * amp)
+    return out
+
+
+def joystick_ratchet():
+    """Arcade joystick thrown to the side: microswitch snap plus a rubbery boot rub."""
+    n = int(0.12 * SR)
+    snap = bandnoise(n, lambda k: 3600, q=0.35)
+    rub = bandnoise(n, lambda k: 700, q=0.8)
+    out = []
+    for k in range(n):
+        tt = k / SR
+        s = snap[k] * math.exp(-tt / 0.0014) * 1.8
+        if tt > 0.004:
+            s += snap[k] * math.exp(-(tt - 0.004) / 0.001) * 0.9
+        s += rub[k] * math.sin(math.pi * k / n) * 0.35
+        out.append(s)
+    return out
+
+
+def gear_motor(dur, speed_at):
+    """Small geared DC motor driving a gantry: brushy noise, gear-tooth flutter, belt rumble. speed_at(t) 0..1."""
+    n = int(dur * SR)
+    brush = bandnoise(n, lambda k: 1500 + 1600 * speed_at(k / SR), q=0.55)
+    rum = _lp([random.uniform(-1, 1) for _ in range(n)], 220)
+    ph = 0.0
+    out = []
+    for k in range(n):
+        v = speed_at(k / SR)
+        ph += 2 * math.pi * (38 + 70 * v) / SR
+        teeth = 0.6 + 0.4 * max(0.0, math.sin(ph)) ** 3
+        out.append((brush[k] * teeth * 0.9 + rum[k] * 3.0) * v)
+    return out
+
+
+def winch(dur, speed_at):
+    """Cable reel paying out / winding in: motor whine plus the faint tick of the spool."""
+    n = int(dur * SR)
+    base = gear_motor(dur, speed_at)
+    tick = bandnoise(n, lambda k: 4200, q=0.4)
+    out = []
+    period = int(0.045 * SR)
+    for k in range(n):
+        v = speed_at(k / SR)
+        p = k % period
+        s = base[k] * 0.9 + tick[k] * math.exp(-p / (0.002 * SR)) * 0.5 * v
+        out.append(s)
+    return out
+
+
+def claw_close():
+    """Steel prongs snapping shut: four slightly staggered metal clinks over a pneumatic hiss."""
+    n = int(0.45 * SR)
+    out = [0.0] * n
+    hiss = bandnoise(n, lambda k: 5000 - 2000 * k / n, q=0.7)
+    for k in range(int(0.12 * SR)):
+        out[k] += hiss[k] * math.sin(math.pi * k / (0.12 * SR)) * 0.3
+    for j in range(4):
+        off = int((0.07 + j * 0.011 + random.uniform(0, 0.004)) * SR)
+        ring = _metal_ring(n - off, [random.uniform(2100, 2600) * (1 + j * 0.07), 3870 + j * 90, 5420], 0.05, 0.9)
+        for k, s in enumerate(ring):
+            out[off + k] += s
+    return out
+
+
+def metal_rattle(dur):
+    """Claw shaking on its cable: irregular small steel knocks and a chain jingle."""
+    n = int(dur * SR)
+    out = [0.0] * n
+    t = 0.0
+    while t < dur - 0.08:
+        off = int(t * SR)
+        ring = _metal_ring(int(0.08 * SR), [random.uniform(2800, 3600), random.uniform(4600, 5400)], 0.018, random.uniform(0.4, 0.9))
+        for k, s in enumerate(ring):
+            if off + k < n:
+                out[off + k] += s
+        t += random.uniform(0.025, 0.06)
+    return out
+
+
+def lock_clunk():
+    """Hero lock: heavy solenoid clunk, a steel latch and a short metallic ring-out."""
+    n = int(0.6 * SR)
+    body = _lp([random.uniform(-1, 1) for _ in range(n)], 300)
+    ring = _metal_ring(n, [1180, 2730, 4410], 0.16, 0.8)
+    out = []
+    for k in range(n):
+        tt = k / SR
+        s = body[k] * math.exp(-tt / 0.03) * 6.0
+        s += math.sin(2 * math.pi * 92 * tt) * math.exp(-tt / 0.06) * 0.8
+        if k > int(0.012 * SR):
+            s += ring[k - int(0.012 * SR)]
+        out.append(math.tanh(1.3 * s))
+    return out
+
+
+def ball_rustle(dur, density=90):
+    """Plastic pit balls shifting: many tiny hollow plastic knocks."""
+    n = int(dur * SR)
+    out = [0.0] * n
+    for _ in range(int(density * dur)):
+        off = random.randrange(0, max(1, n - int(0.03 * SR)))
+        f = random.uniform(900, 1800)
+        nz = bandnoise(int(0.03 * SR), lambda k: f * 2, q=0.3)
+        env_pos = math.sin(math.pi * off / n)
+        a = random.uniform(0.2, 0.6) * env_pos
+        for k in range(len(nz)):
+            tt = k / SR
+            out[off + k] += (math.sin(2 * math.pi * f * tt) * math.exp(-tt / 0.006) * 0.6 + nz[k] * math.exp(-tt / 0.002)) * a
+    return out
+
+
+def arcade_button():
+    """Big arcade push button: plastic plunger thock, microswitch click, spring return."""
+    n = int(0.25 * SR)
+    sw = bandnoise(n, lambda k: 4600, q=0.35)
+    body = bandnoise(n, lambda k: 900, q=0.5)
+    out = []
+    for k in range(n):
+        tt = k / SR
+        s = body[k] * math.exp(-tt / 0.012) * 2.4 + math.sin(2 * math.pi * 210 * tt) * math.exp(-tt / 0.025) * 0.6
+        if tt > 0.008:
+            s += sw[k] * math.exp(-(tt - 0.008) / 0.0012) * 1.6
+        if tt > 0.13:
+            s += sw[k] * math.exp(-(tt - 0.13) / 0.001) * 0.7 + body[k] * math.exp(-(tt - 0.13) / 0.008) * 0.8
+        out.append(s)
+    return out
+
+
+def sofa_settle():
+    """Upholstered piece set down: padded low thump, fabric puff, legs tapping the floor."""
+    n = int(0.5 * SR)
+    low = _lp([random.uniform(-1, 1) for _ in range(n)], 180)
+    puff = bandnoise(n, lambda k: 900, q=0.9)
+    tap = wood_tap(360)
+    out = []
+    for k in range(n):
+        tt = k / SR
+        s = low[k] * math.exp(-tt / 0.05) * 6.0 + math.sin(2 * math.pi * 74 * tt) * math.exp(-tt / 0.08) * 0.7
+        s += puff[k] * math.sin(math.pi * min(1, tt / 0.18)) * math.exp(-tt / 0.12) * 0.5
+        if k < len(tap):
+            s += tap[k] * 0.25
+        out.append(math.tanh(1.2 * s))
+    return out

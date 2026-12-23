@@ -26,11 +26,10 @@ Nümunə və keyfiyyət həddi: `sims/yukaz-ctrlxv` (Kəs. Daşı. Yapışdır.)
 12. **Pianino.** Dillərə basıldıqca pilləkən yaranır, pianino öz pillələri ilə düşür (ağır yük).
 13. **Ofis: Söndür / Yandır.** Güc düyməsi: köhnə ofis sönür, furqon keçir, yeni ofis stolbastol yanır.
 14. **Matryoşka.** Böyük qutudan kiçik, ondan daha kiçik çıxır, sonuncuda evin açarı.
-15. **Tutucu kran.** Oyun avtomatının pəncəsi divanı götürür və bu dəfə salmır.
-16. **Yapışqan kağızlar.** To-do siyahısının vərəqləri bir-bir qopub qutuya çevrilir, siyahı boşalır.
-17. **Küləkli çətir.** Yağış yağır, furqonun üstündə nəhəng çətir açılır, qutular quru qalır.
-18. **Saat mexanizmi.** Komanda və qutular dişli çarxlar kimi fırlanır, hər şey vaxtında yerinə düşür.
-19. **Ağırlıq lələk kimi.** Tərəzidə şkaf ilə lələk bərabər dayanır (ağır mebel bizim üçün yüngüldür).
+15. **Yapışqan kağızlar.** To-do siyahısının vərəqləri bir-bir qopub qutuya çevrilir, siyahı boşalır.
+16. **Küləkli çətir.** Yağış yağır, furqonun üstündə nəhəng çətir açılır, qutular quru qalır.
+17. **Saat mexanizmi.** Komanda və qutular dişli çarxlar kimi fırlanır, hər şey vaxtında yerinə düşür.
+18. **Ağırlıq lələk kimi.** Tərəzidə şkaf ilə lələk bərabər dayanır (ağır mebel bizim üçün yüngüldür).
 
 ## 2. Səhnə
 - `sims/yukaz-<id>/`: `main.js`, `timeline.json`, `cover.json` ({"cover": true}), `fonts.json` (`sims/yukaz-kit/fonts.json`-dan kopya).
