@@ -374,3 +374,64 @@ def sofa_settle():
             s += tap[k] * 0.25
         out.append(math.tanh(1.2 * s))
     return out
+
+
+def box_knock(weight=1.0):
+    """Packed cardboard box tipping into the next one: corner knock, hollow box resonance, paper scuff.
+    weight 0.2 (shoe box) … 2 (wardrobe box): bigger is lower, longer and boomier."""
+    n = int((0.22 + 0.18 * weight) * SR)
+    f0 = random.uniform(150, 175) / (0.55 + 0.45 * weight)
+    corner = bandnoise(n, lambda k: 2600 / (0.7 + 0.3 * weight), q=0.5)
+    scuff = bandnoise(n, lambda k: 1100 + 500 * math.sin(k / SR * 40), q=0.6)
+    low = _lp([random.uniform(-1, 1) for _ in range(n)], 180 + 120 / weight)
+    out = []
+    for k in range(n):
+        tt = k / SR
+        s = corner[k] * math.exp(-tt / 0.004) * 1.2
+        s += math.sin(2 * math.pi * f0 * tt + 0.6 * math.sin(2 * math.pi * f0 * 1.51 * tt)) * math.exp(-tt / (0.03 + 0.03 * weight)) * 0.8 * min(1.4, weight + 0.3)
+        s += low[k] * math.exp(-tt / (0.015 + 0.02 * weight)) * 3.0 * weight
+        t2 = tt - 0.012
+        if t2 > 0:
+            s += scuff[k] * math.exp(-t2 / 0.05) * 0.35
+        out.append(math.tanh(1.3 * s))
+    return out
+
+
+def box_slam(weight=2.0):
+    """A big box falling flat on a floor: air push, broad cardboard slap, floor boom, a small bounce."""
+    n = int(0.9 * SR)
+    puff = bandnoise(n, lambda k: 500 + 1500 * k / n, q=0.8)
+    slap = bandnoise(n, lambda k: 1700, q=0.4)
+    boom = _lp([random.uniform(-1, 1) for _ in range(n)], 120)
+    out = []
+    for k in range(n):
+        tt = k / SR
+        s = 0.0
+        if tt < 0.12:  # air squeezed out from under it
+            s += puff[k] * (tt / 0.12) ** 2 * 0.5
+        t1 = tt - 0.12
+        if t1 > 0:
+            s += slap[k] * math.exp(-t1 / 0.012) * 1.4
+            s += boom[k] * math.exp(-t1 / 0.09) * 6.0 * weight
+            s += math.sin(2 * math.pi * 62 * t1) * math.exp(-t1 / 0.12) * 0.9
+        t2 = tt - 0.27
+        if t2 > 0:
+            s += slap[k] * math.exp(-t2 / 0.008) * 0.35 + boom[k] * math.exp(-t2 / 0.04) * 1.5
+        out.append(math.tanh(1.2 * s))
+    return out
+
+
+def door_creak(dur=0.7, f0=180):
+    """Hinge creak while a door swings: stick-slip pulses whose rate glides, through a wooden body."""
+    n = int(dur * SR)
+    out, ph = [], 0.0
+    grit = bandnoise(n, lambda k: 2400, q=0.5)
+    for k in range(n):
+        x = k / n
+        rate = f0 * (1.0 + 0.6 * math.sin(math.pi * x) + 0.1 * math.sin(k / SR * 37))
+        ph += rate / SR
+        frac = ph % 1.0
+        pulse = math.exp(-frac * 9) * (0.6 + 0.4 * random.random())
+        env = math.sin(math.pi * x) ** 0.7
+        out.append((pulse * 0.9 + grit[k] * 0.25) * env)
+    return _hp(_lp(out, 3800), 220)
