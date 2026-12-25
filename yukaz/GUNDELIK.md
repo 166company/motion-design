@@ -17,18 +17,17 @@ Nümunə və keyfiyyət həddi: `sims/yukaz-ctrlxv` (Kəs. Daşı. Yapışdır.)
 3. **Geri al yoxdur, ehtiyac da.** Vaza düşür, zaman geri qayıdır, köpük və qutu onu tutur (sığorta/qayğı).
 4. **Kitab kimi açılan ev.** Qutunun qapağı açılır, içindən katlanan kağız ev qalxır.
 5. **Şüşə kürə.** Otaq şüşə qübbənin içində, furqonda bir tük belə tərpənmir (ehtiyatlı daşıma).
-6. **Lift düyməsi.** Panelə basılır, bütöv otaq mərtəbələr arasında lift kimi qalxır.
-7. **Gecə/gündüz açarı.** Divar açarı basılır, səma dəyişir, furqon hər iki halda işləyir (7/24).
-8. **Konveyer.** Mebel lentlə gedir, hər stansiyada bükülür, lentlənir, möhürlənir.
-9. **Stolüstü oyun.** Furqon xanalarla Bakı → Sumqayıt → Gəncə gedir, zər həmişə "yeni ev" düşür.
-10. **Pazl.** Yeni otağın çatışmayan parçaları furqondan çıxıb yerinə oturur.
-11. **Pianino.** Dillərə basıldıqca pilləkən yaranır, pianino öz pillələri ilə düşür (ağır yük).
-12. **Ofis: Söndür / Yandır.** Güc düyməsi: köhnə ofis sönür, furqon keçir, yeni ofis stolbastol yanır.
-13. **Matryoşka.** Böyük qutudan kiçik, ondan daha kiçik çıxır, sonuncuda evin açarı.
-14. **Yapışqan kağızlar.** To-do siyahısının vərəqləri bir-bir qopub qutuya çevrilir, siyahı boşalır.
-15. **Küləkli çətir.** Yağış yağır, furqonun üstündə nəhəng çətir açılır, qutular quru qalır.
-16. **Saat mexanizmi.** Komanda və qutular dişli çarxlar kimi fırlanır, hər şey vaxtında yerinə düşür.
-17. **Ağırlıq lələk kimi.** Tərəzidə şkaf ilə lələk bərabər dayanır (ağır mebel bizim üçün yüngüldür).
+6. **Gecə/gündüz açarı.** Divar açarı basılır, səma dəyişir, furqon hər iki halda işləyir (7/24).
+7. **Konveyer.** Mebel lentlə gedir, hər stansiyada bükülür, lentlənir, möhürlənir.
+8. **Stolüstü oyun.** Furqon xanalarla Bakı → Sumqayıt → Gəncə gedir, zər həmişə "yeni ev" düşür.
+9. **Pazl.** Yeni otağın çatışmayan parçaları furqondan çıxıb yerinə oturur.
+10. **Pianino.** Dillərə basıldıqca pilləkən yaranır, pianino öz pillələri ilə düşür (ağır yük).
+11. **Ofis: Söndür / Yandır.** Güc düyməsi: köhnə ofis sönür, furqon keçir, yeni ofis stolbastol yanır.
+12. **Matryoşka.** Böyük qutudan kiçik, ondan daha kiçik çıxır, sonuncuda evin açarı.
+13. **Yapışqan kağızlar.** To-do siyahısının vərəqləri bir-bir qopub qutuya çevrilir, siyahı boşalır.
+14. **Küləkli çətir.** Yağış yağır, furqonun üstündə nəhəng çətir açılır, qutular quru qalır.
+15. **Saat mexanizmi.** Komanda və qutular dişli çarxlar kimi fırlanır, hər şey vaxtında yerinə düşür.
+16. **Ağırlıq lələk kimi.** Tərəzidə şkaf ilə lələk bərabər dayanır (ağır mebel bizim üçün yüngüldür).
 
 ## 2. Səhnə
 - `sims/yukaz-<id>/`: `main.js`, `timeline.json`, `cover.json` ({"cover": true}), `fonts.json` (`sims/yukaz-kit/fonts.json`-dan kopya).
