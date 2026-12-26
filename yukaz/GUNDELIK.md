@@ -27,7 +27,6 @@ Nümunə və keyfiyyət həddi: `sims/yukaz-ctrlxv` (Kəs. Daşı. Yapışdır.)
 13. **Yapışqan kağızlar.** To-do siyahısının vərəqləri bir-bir qopub qutuya çevrilir, siyahı boşalır.
 14. **Küləkli çətir.** Yağış yağır, furqonun üstündə nəhəng çətir açılır, qutular quru qalır.
 15. **Saat mexanizmi.** Komanda və qutular dişli çarxlar kimi fırlanır, hər şey vaxtında yerinə düşür.
-16. **Ağırlıq lələk kimi.** Tərəzidə şkaf ilə lələk bərabər dayanır (ağır mebel bizim üçün yüngüldür).
 
 ## 2. Səhnə
 - `sims/yukaz-<id>/`: `main.js`, `timeline.json`, `cover.json` ({"cover": true}), `fonts.json` (`sims/yukaz-kit/fonts.json`-dan kopya).

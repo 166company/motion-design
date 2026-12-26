@@ -470,6 +470,7 @@ export function createText({label, heads, steps = [], labelOut, end, cover, isCo
   };
 
   if (dark) ov.classList.add('on-dark');
+  if (dark) cov.style.color = '#fff'; // cover lines on a dark set
   return {
     render(t) {
     const step = steps.filter((s) => t >= s).length;

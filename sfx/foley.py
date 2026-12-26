@@ -435,3 +435,101 @@ def door_creak(dur=0.7, f0=180):
         env = math.sin(math.pi * x) ** 0.7
         out.append((pulse * 0.9 + grit[k] * 0.25) * env)
     return _hp(_lp(out, 3800), 220)
+
+
+# ---------- balance scale (yukaz-terezi) ----------
+
+def heavy_on_pan(weight=1.0):
+    """Wooden wardrobe dropped onto a brass pan: wood-body thump, pan bowl ring, post clank in its sleeve."""
+    n = int(1.1 * SR)
+    low = _lp([random.uniform(-1, 1) for _ in range(n)], 180)
+    wood = bandnoise(n, lambda k: 380, q=0.5)
+    bowl = _metal_ring(n, [612, 1468, 2391, 3570], 0.35, 0.55)
+    clank = _metal_ring(n, [1840, 3010, 4720], 0.06, 0.7)
+    out = []
+    for k in range(n):
+        tt = k / SR
+        s = low[k] * math.exp(-tt / 0.06) * 7.0 * weight
+        s += math.sin(2 * math.pi * 58 * tt) * math.exp(-tt / 0.14) * 0.9 * weight
+        s += wood[k] * math.exp(-tt / 0.03) * 1.2
+        s += bowl[k] * 0.7
+        k2 = k - int(0.018 * SR)
+        if k2 > 0:
+            s += clank[k2] * 0.6
+        out.append(math.tanh(1.1 * s))
+    return out
+
+
+def beam_creak(dur=0.6, f0=140):
+    """Brass pivot under load: stick-slip friction squeak with a woody body."""
+    n = int(dur * SR)
+    out = []
+    ph = 0.0
+    nz = bandnoise(n, lambda k: 900, q=0.6)
+    for k in range(n):
+        x = k / n
+        f = f0 * (1 + 0.5 * math.sin(math.pi * x)) + 12 * math.sin(k / SR * 2 * math.pi * 7)
+        ph += 2 * math.pi * f / SR
+        pulse = max(0.0, math.sin(ph)) ** 8  # stick-slip bursts
+        env = math.sin(math.pi * x) ** 0.7
+        out.append((pulse * nz[k] * 3.0 + pulse * 0.15) * env)
+    return out
+
+
+def blanket_wrap(dur=1.0):
+    """Quilted moving blanket pulled up around furniture: heavy padded fabric drag with soft flaps."""
+    n = int(dur * SR)
+    drag = bandnoise(n, lambda k: 500 + 500 * k / n, q=0.9)
+    hiss = bandnoise(n, lambda k: 3000, q=0.6)
+    out = []
+    for k in range(n):
+        x = k / n
+        env = math.sin(math.pi * x) ** 1.2
+        flap = 0.7 + 0.3 * math.sin(k / SR * 2 * math.pi * (6 + 4 * x))
+        out.append((drag[k] * 1.4 + hiss[k] * 0.15) * env * flap)
+    return out
+
+
+def strap_cinch(clicks=5):
+    """Ratchet strap tightened: webbing zip then a few steel pawl clicks, each a bit tighter."""
+    n = int((0.25 + clicks * 0.075 + 0.15) * SR)
+    out = [0.0] * n
+    zip_n = int(0.22 * SR)
+    web = bandnoise(zip_n, lambda k: 2200 + 1500 * k / zip_n, q=0.5)
+    for k in range(zip_n):
+        out[k] += web[k] * math.sin(math.pi * k / zip_n) * 0.9
+    for j in range(clicks):
+        off = int((0.24 + j * 0.075 + random.uniform(-0.006, 0.006)) * SR)
+        ring = _metal_ring(int(0.07 * SR), [random.uniform(2400, 2700) * (1 + j * 0.03), 4100 + j * 60], 0.012, 1.0)
+        for k, s in enumerate(ring):
+            if off + k < n:
+                out[off + k] += s
+    return out
+
+
+def feather_whisper(dur=1.8):
+    """A feather drifting: very soft, slow air puffs as it rocks side to side."""
+    n = int(dur * SR)
+    nz = bandnoise(n, lambda k: 1400 + 700 * math.sin(k / SR * 2 * math.pi * 0.8), q=0.8)
+    out = []
+    for k in range(n):
+        tt = k / SR
+        rock = abs(math.sin(tt * math.pi * 1.6)) ** 2
+        env = min(1.0, tt / 0.3) * min(1.0, (dur - tt) / 0.4)
+        out.append(nz[k] * rock * env * 0.6)
+    return out
+
+
+def brass_settle():
+    """Balance coming level: a light brass touch, the needle's spring tick and a long, clean ring-out."""
+    n = int(1.6 * SR)
+    ring = _metal_ring(n, [1046, 2627, 4410, 6120], 0.9, 0.45)
+    tick = _metal_ring(n, [5200, 7300], 0.01, 0.4)
+    out = []
+    for k in range(n):
+        s = ring[k]
+        k2 = k - int(0.09 * SR)
+        if k2 > 0:
+            s += tick[k2] * 0.6
+        out.append(s)
+    return out
