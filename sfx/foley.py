@@ -533,3 +533,61 @@ def brass_settle():
             s += tick[k2] * 0.6
         out.append(s)
     return out
+
+
+# ---------- light switch / day-night (yukaz-gece) ----------
+
+def big_rocker(weight=1.0):
+    """A giant wall rocker snapping over: plastic pre-click, hard clack into the bezel, hollow plate thump
+    and a short room tail. weight scales the low body."""
+    n = int(0.7 * SR)
+    pre = bandnoise(n, lambda k: 3800, q=0.4)
+    clk = bandnoise(n, lambda k: 2200, q=0.35)
+    body = _lp([random.uniform(-1, 1) for _ in range(n)], 260)
+    tail = bandnoise(n, lambda k: 900 - 400 * k / n, q=0.6)
+    out = []
+    for k in range(n):
+        tt = k / SR
+        s = pre[k] * math.exp(-tt / 0.002) * 0.6
+        t1 = tt - 0.028
+        if t1 > 0:
+            s += clk[k] * math.exp(-t1 / 0.0035) * 1.8
+            s += body[k] * math.exp(-t1 / 0.05) * 5.0 * weight
+            s += math.sin(2 * math.pi * 118 * t1 + 0.4 * math.sin(2 * math.pi * 190 * t1)) * math.exp(-t1 / 0.06) * 0.7 * weight
+            s += tail[k] * math.exp(-t1 / 0.16) * 0.22
+        t2 = tt - 0.05
+        if t2 > 0:
+            s += clk[k] * math.exp(-t2 / 0.002) * 0.5
+        out.append(math.tanh(1.3 * s))
+    return out
+
+
+def crickets(dur, rate=14.0):
+    """Night field crickets: chirp trains of narrow-band noise around 4.3 kHz, a few insects out of phase."""
+    n = int(dur * SR)
+    bands = [bandnoise(n, lambda k, f=f: f, q=0.04) for f in (4200, 4550, 3900)]
+    out = []
+    for k in range(n):
+        tt = k / SR
+        s = 0.0
+        for j, b in enumerate(bands):
+            cyc = (tt * 0.9 + j * 0.37) % 1.0  # a chirp group roughly every second
+            if cyc < 0.32:
+                pulse = max(0.0, math.sin(2 * math.pi * (rate + j * 1.7) * tt)) ** 3
+                s += b[k] * pulse * math.sin(math.pi * cyc / 0.32) * (0.9 - 0.2 * j)
+        out.append(s * 3.0 * min(1.0, tt / 0.6) * min(1.0, (dur - tt) / 0.5))
+    return out
+
+
+def lamp_on():
+    """Street lamp relay: dry relay tick, then the faint rush of a sodium lamp striking."""
+    n = int(0.35 * SR)
+    tick = bandnoise(n, lambda k: 5000, q=0.4)
+    rush = bandnoise(n, lambda k: 1500, q=0.9)
+    out = []
+    for k in range(n):
+        tt = k / SR
+        s = tick[k] * math.exp(-tt / 0.0012) * 1.4
+        s += rush[k] * (1 - math.exp(-tt / 0.03)) * math.exp(-tt / 0.12) * 0.25
+        out.append(s)
+    return out

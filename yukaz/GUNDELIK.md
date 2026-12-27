@@ -17,7 +17,6 @@ Nümunə və keyfiyyət həddi: `sims/yukaz-ctrlxv` (Kəs. Daşı. Yapışdır.)
 3. **Geri al yoxdur, ehtiyac da.** Vaza düşür, zaman geri qayıdır, köpük və qutu onu tutur (sığorta/qayğı).
 4. **Kitab kimi açılan ev.** Qutunun qapağı açılır, içindən katlanan kağız ev qalxır.
 5. **Şüşə kürə.** Otaq şüşə qübbənin içində, furqonda bir tük belə tərpənmir (ehtiyatlı daşıma).
-6. **Gecə/gündüz açarı.** Divar açarı basılır, səma dəyişir, furqon hər iki halda işləyir (7/24).
 7. **Konveyer.** Mebel lentlə gedir, hər stansiyada bükülür, lentlənir, möhürlənir.
 8. **Stolüstü oyun.** Furqon xanalarla Bakı → Sumqayıt → Gəncə gedir, zər həmişə "yeni ev" düşür.
 9. **Pazl.** Yeni otağın çatışmayan parçaları furqondan çıxıb yerinə oturur.
