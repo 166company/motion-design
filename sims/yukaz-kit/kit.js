@@ -436,7 +436,7 @@ export function createText({label, heads, steps = [], labelOut, end, cover, isCo
   fin.innerHTML = `<div class="glow"></div><div class="lock">${cubeSvg('#FFFFFF', COL.ink, 'rgba(255,255,255,.82)')}<span>yük<span style="color:${COL.ink}">•</span>az</span></div>` +
     end.words.map(([w], i) => `<div class="w" data-w="${i}" style="top:${490 + i * 140}px;color:${i === end.words.length - 1 ? COL.ink : '#fff'}"><span>${w}</span></div>`).join('') +
     `<div class="slogan">Yükünüz bizə əmanət!</div><div class="pill"><div class="ic"><svg width="44" height="44" viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></div><b>${PHONE}</b></div>` +
-    `<div class="cta">Zəng edin və ya WhatsApp-da yazın</div><div class="foot"><i></i>yuk.az · 7/24 · Bakı · Sumqayıt · Gəncə</div>`;
+    `<div class="cta">Zəng edin və ya WhatsApp-da yazın</div><div class="foot"><i></i>yuk.az · 7/24 · Bütün Azərbaycan üzrə</div>`;
   app.append(ov, fin);
   const cov = document.createElement('div');
   cov.className = 'yk-cov';

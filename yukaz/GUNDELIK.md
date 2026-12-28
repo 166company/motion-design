@@ -4,12 +4,14 @@ Hər gün bir yeni, zəkalı vizual metafora: köçü başqa, hamıya tanış bi
 Nümunə və keyfiyyət həddi: `sims/yukaz-ctrlxv` (Kəs. Daşı. Yapışdır.). Kompozisiyasını təkrarlama, səviyyəsini saxla.
 
 ## 1. İdeya
+- **Mövzu satış gətirməlidir (istifadəçi, 28.12.2026):** mücərrəd metafora yox, müştərinin real qorxusu və ya ehtiyacı: qırılan qab, qapıdan keçməyən divan, liftsiz mərtəbə, itən qutu, yarımçıq qoyub gedən fəhlə, ofisin iş gününü itirməsi. Quruluş: tanış problem → nəticəsi → Yük.az həlli → aydın çağırış.
+- **Şəhər sadalama:** videoda, son kartda və caption-da "Bakı, Sumqayıt, Gəncə" yazma, yalnız "Bütün Azərbaycan üzrə".
 - `yukaz/history.json`: işlənmiş ideya, başlıq və mahnı təkrar OLUNMUR. Son 3 gündəki `set` (fon rəngi, məkan, əsas obyekt) də təkrarlanmır.
 - Aşağıdakı bankdan seç və ya daha yaxşısını özün tap. Bank azalanda (10-dan az) yeni ideyalar əlavə et.
 - Bir cümləlik sınaq: "Köç = ___, çünki ___". Cümlə alınmırsa, ideya zəifdir.
 - 3 addımlı hekayə + bir əsas an (hero). Qısa əmr felləri və ya tanış ifadə işləyir. Mətn düzgün, təbii Azərbaycan dilində.
 - Videoda qiymət mövzusu YOXDUR. Bayram, siyasət, rəqib, başqa brendin adı/loqosu/personajı/oyun dizaynı YOXDUR.
-- Uydurma rəqəm, aksiya, rəy yoxdur. Faktlar: 7/24; pulsuz sığorta; təlimli yükdaşıyanlar; paketləmə, yükləmə, çatdırılma; Bakı, Sumqayıt, Gəncə, bütün Azərbaycan; 2020-dən; "Yükünüz bizə əmanət!".
+- Uydurma rəqəm, aksiya, rəy yoxdur. Faktlar: 7/24; pulsuz sığorta; təlimli yükdaşıyanlar; paketləmə, yükləmə, çatdırılma; bütün Azərbaycan üzrə; 2020-dən; "Yükünüz bizə əmanət!".
 
 ### İdeya bankı (işlənəni sil)
 1. **Boşluqsuz.** Qutu və mebel yuxarıdan düşüb furqonun içində blok-pazl kimi tam yerləşir (furqonun yanı şəffaf). Yanlış parça fırlanıb oturur.
