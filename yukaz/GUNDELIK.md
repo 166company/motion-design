@@ -1,57 +1,49 @@
-# Yük.az gündəlik 3D Reels: iş qaydası
+# Yük.az gündəlik realistik Reels: iş qaydası
 
-Hər gün bir yeni, zəkalı vizual metafora: köçü başqa, hamıya tanış bir şeyə bənzədirik. İzləyici 2 saniyəyə "aha" deməlidir.
-Nümunə və keyfiyyət həddi: `sims/yukaz-ctrlxv` (Kəs. Daşı. Yapışdır.). Kompozisiyasını təkrarlama, səviyyəsini saxla.
+28.12.2026-dan istifadəçinin seçdiyi üsul: **kodla çəkilmiş, amma real çəkiliş kimi görünən video** (Blender Cycles). Stok kadr və AI-generasiya video YOXDUR. Köhnə oyuncaq 3D üslubu (`sims/yukaz-*`, three.js) ehtiyat üsuldur (bax: 6).
+Nümunə və keyfiyyət həddi: `yukaz/real/shots.py` ("Özünüz köçürsünüz?", qırılan vaza). Səviyyəsini saxla, kompozisiyasını və obyektini təkrarlama.
 
-## 1. İdeya
-- **Mövzu satış gətirməlidir (istifadəçi, 28.12.2026):** mücərrəd metafora yox, müştərinin real qorxusu və ya ehtiyacı: qırılan qab, qapıdan keçməyən divan, liftsiz mərtəbə, itən qutu, yarımçıq qoyub gedən fəhlə, ofisin iş gününü itirməsi. Quruluş: tanış problem → nəticəsi → Yük.az həlli → aydın çağırış.
-- **Şəhər sadalama:** videoda, son kartda və caption-da "Bakı, Sumqayıt, Gəncə" yazma, yalnız "Bütün Azərbaycan üzrə".
-- `yukaz/history.json`: işlənmiş ideya, başlıq və mahnı təkrar OLUNMUR. Son 3 gündəki `set` (fon rəngi, məkan, əsas obyekt) də təkrarlanmır.
-- Aşağıdakı bankdan seç və ya daha yaxşısını özün tap. Bank azalanda (10-dan az) yeni ideyalar əlavə et.
-- Bir cümləlik sınaq: "Köç = ___, çünki ___". Cümlə alınmırsa, ideya zəifdir.
-- 3 addımlı hekayə + bir əsas an (hero). Qısa əmr felləri və ya tanış ifadə işləyir. Mətn düzgün, təbii Azərbaycan dilində.
-- Videoda qiymət mövzusu YOXDUR. Bayram, siyasət, rəqib, başqa brendin adı/loqosu/personajı/oyun dizaynı YOXDUR.
-- Uydurma rəqəm, aksiya, rəy yoxdur. Faktlar: 7/24; pulsuz sığorta; təlimli yükdaşıyanlar; paketləmə, yükləmə, çatdırılma; bütün Azərbaycan üzrə; 2020-dən; "Yükünüz bizə əmanət!".
+## 1. Mövzu: satış gətirməlidir
+- Mücərrəd metafora yox: müştərinin real qorxusu və ya ehtiyacı. Quruluş: tanış problem (ilk 2 saniyə, hərəkət içində) → nəticəsi → Yük.az həlli → aydın çağırış.
+- `yukaz/history.json`: ideya, başlıq, mahnı təkrar OLUNMUR; son 3 günün məkanı və əsas obyekti də.
+- Videoda qiymət rəqəmi, bayram, siyasət, rəqib, başqa brend YOXDUR. Uydurma rəqəm, aksiya, rəy YOXDUR. Köçənləri lağa qoyma.
+- Faktlar: 7/24; hər daşınma pulsuz sığortalıdır; təlimli yükdaşıyanlar; paketləmə, yükləmə, çatdırılma; qiymət təklifi pulsuzdur; 2020-dən; "Yükünüz bizə əmanət!"; 050 209 62 99.
+- **Şəhər sadalama:** "Bakı, Sumqayıt, Gəncə" yazma, yalnız "Bütün Azərbaycan üzrə".
+- Realistik insan qurmaq çətindir: hekayəni əşyalar, işıq və fizika danışsın (insansız səhnə ucuz insandan yaxşıdır).
 
-### İdeya bankı (işlənəni sil)
-1. **Boşluqsuz.** Qutu və mebel yuxarıdan düşüb furqonun içində blok-pazl kimi tam yerləşir (furqonun yanı şəffaf). Yanlış parça fırlanıb oturur.
-2. **Sürüşdür və burax.** Nəhəng kursor bütöv evi 3D xəritədə Bakıdan Gəncəyə sürükləyir, ev yerinə "çıqq" oturur.
-3. **Geri al yoxdur, ehtiyac da.** Vaza düşür, zaman geri qayıdır, köpük və qutu onu tutur (sığorta/qayğı).
-4. **Kitab kimi açılan ev.** Qutunun qapağı açılır, içindən katlanan kağız ev qalxır.
-5. **Şüşə kürə.** Otaq şüşə qübbənin içində, furqonda bir tük belə tərpənmir (ehtiyatlı daşıma).
-7. **Konveyer.** Mebel lentlə gedir, hər stansiyada bükülür, lentlənir, möhürlənir.
-8. **Stolüstü oyun.** Furqon xanalarla Bakı → Sumqayıt → Gəncə gedir, zər həmişə "yeni ev" düşür.
-9. **Pazl.** Yeni otağın çatışmayan parçaları furqondan çıxıb yerinə oturur.
-10. **Pianino.** Dillərə basıldıqca pilləkən yaranır, pianino öz pillələri ilə düşür (ağır yük).
-11. **Ofis: Söndür / Yandır.** Güc düyməsi: köhnə ofis sönür, furqon keçir, yeni ofis stolbastol yanır.
-12. **Matryoşka.** Böyük qutudan kiçik, ondan daha kiçik çıxır, sonuncuda evin açarı.
-13. **Yapışqan kağızlar.** To-do siyahısının vərəqləri bir-bir qopub qutuya çevrilir, siyahı boşalır.
-14. **Küləkli çətir.** Yağış yağır, furqonun üstündə nəhəng çətir açılır, qutular quru qalır.
-15. **Saat mexanizmi.** Komanda və qutular dişli çarxlar kimi fırlanır, hər şey vaxtında yerinə düşür.
+### Mövzu bankı (işlənəni sil, 6-dan az qalanda yenilərini əlavə et)
+1. **Divan qapıdan keçmir.** Divan dar qapıda ilişir, divarı cızır → sökülür, bükülür, yeni otaqda yığılır.
+2. **Lift işləmir.** Pilləkən qəfəsi, 5-ci mərtəbə, ağır paltaryuyan pillənin başında → kəmərlənmiş yük aşağıda, furqonda.
+3. **Qutunun dibi açıldı.** Nazik qutunun dibi verir, boşqablar tökülür → ikiqat dib, lent, ayrı-ayrı bükülmüş boşqablar.
+4. **Televizor.** Ekran üstə düşən TV, çat yayılır → künclük, köpük, örtük, dik daşınma.
+5. **Yağışda köç.** Açıq kuzovda islanan döşək və karton → bağlı furqon, quru otaq.
+6. **Hansı qutuda idi?** Onlarla adsız qutu, gecə, bir şarj cihazı axtarılır → adlanmış qutular, düzgün otaq.
+7. **Ofis bazar ertəsi açılmalıdır.** Sökülmüş kabel və masalar, saat → səhər hazır iş yerləri.
+8. **Güzgü.** Kəmərsiz furqonda sürüşən güzgü → künclük, örtük, kəmər, divarda bütöv güzgü.
+9. **Pianino.** Çarxı sınan pianino pilləkənin başında → yorğan, kəmər, rampa, otaqda ilk not.
+10. **Gecə yarısı köç.** Pəncərədə gecə, küçədə fənər, telefon işığı → 7/24 gələn furqon, səhər yığılmış ev.
 
-## 2. Səhnə
-- `sims/yukaz-<id>/`: `main.js`, `timeline.json`, `cover.json` ({"cover": true}), `fonts.json` (`sims/yukaz-kit/fonts.json`-dan kopya).
-- `sims/yukaz-kit/kit.js`: `createStudio` (işıq, kölgə, fon rəngi, `look`), `createText` (başlıqlar, sayğac, narıncı final, cover yazısı), `makeVan/Room/Sofa/Lamp/Plant/Boxes/Frame/Rug/Key`, `mat/rbox/cyl/canvasTex`, `prog`, `spring`. Yeni obyektləri özün qur; yaxşı alınanı kit-ə əlavə et (mövcud funksiyaların nəticəsini dəyişmə).
-- İllüstrasiya HƏR DƏFƏ fərqli olmalıdır: yeni əsas obyekt, yeni kamera bucağı/hərəkəti, yeni fon (ağ, krem, açıq şaftalı, açıq mavi, yaşılımtıl, tünd…). Brend narıncısı #FF4C00 vurğu kimi qalır (3D-də `COL.orange3d`). Otaq+furqonu eyni düzümdə qoyma.
-- `render(t)` saf funksiyadır: Math.random, Date, yaddaş yoxdur. 13–17 saniyə, 60 fps.
-- Neutral tone mapping saxlanır. Narıncı ağarırsa işığı azalt.
-- **Safe zone:** yazı x 90–930, y 260–1480. Cover yazısı y 420–1500. Yazının arxasından obyekt keçmir. İlk kadr boş deyil.
-- Başlıqlar arasında ≥0.35 s; hər mətn oturandan sonra ≥1 s oxunur; nömrəli final ≥2.5 s qalır.
+## 2. Hazırlıq
+- `bash yukaz/real/setup.sh` → iş qovluğu `/home/claude/real` (Blender `bpy` pip-dən, HDRI-lər, CC0 səslər). Sonra orada `python3 tex.py` və arxa planda `python3 bake.py` (parket teksturası, ~1 dəq).
+- `lib.py`: materiallar (`m_kraft`, `m_floor`, `m_wood`, `m_porcelain`, `m_tape`, `m_simple`…), `carton` (açılan qapaqlı real qutu, çap), `tape_strip`, `room`, `window_wall`, `world` (HDRI), `sun`, `camera/aim/shake`, `dust`, `render_cfg`. `frac.py`: `fracture` (əyri çatlı qırılma), `Sim` (döşəməyə dəyən bərk cisimlər). `shots.py`: səhnələr (`s1`, `s2`…), `stack`, `books`, `rug_roll`, `plant`, `paper_nest`, `stem`. Yeni obyekti özün modellə, yaxşı alınanı lib-ə əlavə et (mövcud nəticəni dəyişmə).
+- Hər gün `yukaz/real/<id>/` qovluğu: `shots.py`, `audio.py`, `comp.py`, `tex.py` dəyişiklikləri (skriptlər; şəkil, wav, mp4 yox).
 
-## 3. Səs
-- `sfx/cues/yukaz_<id>.py`: `sfx/foley.py` səsləri (klaviatura, siçan, karton, taxta, hava, mühərrik, təkər, əyləc, parça). Yeni obyektə uyğun yeni foley yaz: fiziki, səs-küy əsaslı. Sintetik "bip/chime" İŞLƏTMƏ. Bütün vaxtlar timeline.json-dan.
-- Mahnı hər gün fərqlidir: `python3 yukaz/tools/pick_music.py --hit <əsas anın saniyəsi> --len <uzunluq> --seed <tarix> [--genre ...]`. Janr ideyaya uyğun olsun.
-- `python3 -m sfx sfx/cues/yukaz_<id>.py`, sonra `node scripts/wave.mjs public/<foley>.wav --timeline sims/yukaz-<id>/timeline.json` və out/wave.png-ə bax: zərbələr anlara düşməli, mühərrik onları basmamalıdır.
+## 3. Realizm üçün 12 üsul (hamısı olmalıdır)
+Displacement · Blender modelləmə (real ölçülər, metrlə) · Instancing · Normal/bump · PBR · Kölgə · Ambient occlusion (path tracing) · HDRI · Atmosfer (dərinlik, toz zərrəsi) · Hissəciklər (qırıntı, toz, damcı) · Bloom · Color grading.
+Əlavə: dayaz fokus, yüngül əl kamerası titrəməsi, hərəkət bulanıqlığı (motion blur), pəncərədən düşən günəş, kiçik qüsurlar (cızıq, qabarma, əyri qutu). Hər səhnədə real fizika: heç nə bir-birinin içindən keçmir.
 
-## 4. Yoxlama (məcburi)
-1. `node sims/build.mjs yukaz-<id>`
-2. `node sims/capture.mjs yukaz-<id> --size 1080x1920 --dpr 1 --stills 0,1,2,… --cols 6 --out out/sims/review.png`: hər anın və hər KEÇİDİN kadrı. Şəklə bax.
-3. Ən azı 3 kadra tam ölçüdə bax. Suallar: ideya səssiz anlaşılır? rənglər dolğun, narıncı brend rəngidir? obyekt bir-birinin içindən keçmir? yazı kəsilmir, üstünə heç nə düşmür? premium görünür, yoxsa boş/ucuz? Zəifdirsə düzəlt, "olar" demə.
-4. Cover: `--config sims/yukaz-<id>/cover.json --still <t> --out out/cover.png`, tam ölçüdə bax, sonra `ffmpeg -i out/cover.png -q:v 2 out/cover.jpg`.
+## 4. Render, səs, montaj
+- Sınaq: `python3 shots.py s1 0,30,54 360 10` → montaj edib bax, düzəlt, yenidən. Final: `run.sh` (648 px, 12 spp, ~27 s/kadr, 2 nüvə). **Ümumi 3D kadr ≤ 250** (~2 saat), 24 fps, video 14–17 s. Geri sarma, donma, təkrar kadr pulsuzdur.
+- Arxa planda işə sal (`setsid nohup`), hər 10 dəqiqədə log-a bax, arada cavabı bitirmə: cavab bitsə proses dayana bilər. Kəsilsə `run.sh`-i yenidən işə sal, hazır kadrları saxlayır.
+- Səs (`audio.py`): real CC0 yazılar + fiziki foley; otaq səsi, zərbə, sürüşmə, karton, lent; sintetik "bip" yox. **Fon musiqisi həmişə var**: hər gün yeni trek (`pick.py` və ya `yukaz/tools/pick_music.py`), həll səhnəsində güclənir, zərbədə kəsilə bilər. `snd.sh` → −14…−15.5 LUFS, pik < −1; `out/wave.png`-ə bax.
+- `comp.py all`: böyütmə, bloom, grading, yazılar, son kart. `comp.py cover`: cover.
+- Yazı: Unbounded, ağ + narıncı nöqtə (#FF4C00), x 90–930, y 260–1480 (cover y 420–1500). Bir yazı itməmiş o birisi çıxmır; hər yazı ≥1 s oxunur; son kart ≥2.5 s.
+- Yoxla: hər səhnənin kadr vərəqi, ən azı 3 tam ölçülü kadr, hər keçid, son mp4-ün kontakt vərəqi. "Real çəkiliş kimi görünür?" cavabı "yox"dursa, düzəlt.
 
-## 5. Final
-- Capture 15–25 dəqiqə çəkir: arxa planda işə sal, log-u gözlə (`--fps 60 --crf 16 --out out/sims/silent.mp4`).
-- `yukaz/tools/mux.sh out/sims/silent.mp4 public/<foley>.wav out/reel.mp4` → −14…−15.5 LUFS, pik < −1.
-- Final mp4-dən kontakt vərəqi çıxar və bax.
-- `yukaz/tools/publish.sh <tarix> out/reel.mp4 out/cover.jpg out/caption.txt`
-- history.json-a yaz (date, id, idea, title, set, music, genre, caption_first_line), işlənən ideyanı bankdan sil, commit + push `yukaz-motion`. wav/mp3/mp4 commit etmə.
+## 5. Çatdırma
+- `yukaz/tools/publish.sh <tarix> out/reel.mp4 out/cover.jpg out/caption.txt` (reels-drop; tam keyfiyyət arxivi).
+- **Drive-a birbaşa** (Apps Script köçürməsi 10.11.2026-dan görünmür): Google Drive qoşması ilə "Yük.az Reels" qovluğunda (id `1jVR4tHwN7nnIL9p1Sz_ONORTh_h0QY1g`) `<tarix>` qovluğu yarat; `yukaz/tools/drive_mp4.sh out/reel.mp4 <iş qovluğu>/…` ilə <7 MB versiya; `yukaz_reel_<tarix>.mp4`, `yukaz_cover_<tarix>.jpg`, `yukaz_caption_<tarix>.txt` fayllarını `create_file` ilə yüklə (`base64Content: sha256:<hash>:<mütləq yol>`, `disableConversionToGoogleType: true`; fayl sessiyanın iş qovluğunda, /home/claude/motion-design altında olmalıdır). Qovluq və ya fayl artıq varsa təkrar yaratma. Sonda qovluğu axtarıb 3 faylı gör.
+- history.json (date, id, style, idea, title, set, music, genre, caption_first_line), mövzu bankı, `yukaz/real/<id>/`: commit + push `yukaz-motion`.
+
+## 6. Ehtiyat üsul
+Blender qurulmursa və ya render vaxtında bitmirsə: kadr sayını azalt (≤150) və ya 540 px götür. Heç cür alınmırsa köhnə üsul: `yukaz/GUNDELIK-3D.md`. Hansı üsulla hazırlandığını hesabatda yaz.
