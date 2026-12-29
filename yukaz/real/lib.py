@@ -150,11 +150,11 @@ def vase(mats,seg=96,n=64,th=.0055):
             uv.data[l].uv=(a,co.z/H if not inner else .925)
     return o
 # ---------- carton (5 mm board, 4 flaps on top, real thickness)
-def carton(sx,sy,sz,kr,ed,flaps=(100,100,95,110),print_=None,name='carton',tape=None,sag=.004,seed=0,floor=True):
+def carton(sx,sy,sz,kr,ed,flaps=(100,100,95,110),print_=None,name='carton',tape=None,sag=.004,seed=0,floor=True,res=(14,10),fsag=None):
     """flaps: opening angle from closed (0) outward in degrees for -y,+y,-x,+x."""
     root=link(bpy.data.objects.new(name,None)); t=.005; rng=random.Random(seed)
-    def panel(w,h,nm):
-        nx,ny=14,10; v=[];f=[]
+    def panel(w,h,nm,sag=sag):
+        nx,ny=res; v=[];f=[]
         for s in(0,1):
             for j in range(ny+1):
                 for i in range(nx+1):
@@ -182,7 +182,7 @@ def carton(sx,sy,sz,kr,ed,flaps=(100,100,95,110),print_=None,name='carton',tape=
     for i,(w,loc,rz,ln) in enumerate(((sx,(0,-sy/2,sz),0,sy/2),(sx,(0,sy/2,sz),math.pi,sy/2),(sy,(-sx/2,0,sz),-math.pi/2,min(sy/2,sx/2)),(sy,(sx/2,0,sz),math.pi/2,min(sy/2,sx/2)))):
         piv=link(bpy.data.objects.new(name+'pv%d'%i,None)); piv.parent=root; piv.location=(loc[0],loc[1],loc[2]+(.003 if i<2 else -.003)); piv.rotation_euler=(0,0,rz)
         h=link(bpy.data.objects.new(name+'h%d'%i,None)); h.parent=piv
-        o=panel(w-.008,ln-.002,name+'fl%d'%i); o.parent=h
+        o=panel(w-.008,ln-.002,name+'fl%d'%i,sag if fsag is None else fsag); o.parent=h
         h.rotation_euler=(math.radians(flaps[i]-90),0,0) ; FL.append(h)
         # panel stands up (angle 90 open). closed = rotate towards +y local
         h['ang']=flaps[i]; h.rotation_euler=(-math.radians(90-flaps[i]),0,0)
