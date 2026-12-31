@@ -14,17 +14,16 @@ Nümunə və keyfiyyət həddi: `yukaz/real/shots.py` ("Özünüz köçürsünü
 ### Mövzu bankı (işlənəni sil, 6-dan az qalanda yenilərini əlavə et)
 1. **Divan qapıdan keçmir.** Divan dar qapıda ilişir, divarı cızır → sökülür, bükülür, yeni otaqda yığılır.
 2. **Qutunun dibi açıldı.** Nazik qutunun dibi verir, boşqablar tökülür → ikiqat dib, lent, ayrı-ayrı bükülmüş boşqablar.
-3. **Televizor.** Ekran üstə düşən TV, çat yayılır → künclük, köpük, örtük, dik daşınma.
-4. **Hansı qutuda idi?** Onlarla adsız qutu, gecə, bir şarj cihazı axtarılır → adlanmış qutular, düzgün otaq.
-5. **Ofis bazar ertəsi açılmalıdır.** Sökülmüş kabel və masalar, saat → səhər hazır iş yerləri.
-6. **Güzgü.** Kəmərsiz furqonda sürüşən güzgü → künclük, örtük, kəmər, divarda bütöv güzgü.
-7. **Pianino.** Çarxı sınan pianino pilləkənin başında → yorğan, kəmər, rampa, otaqda ilk not.
-8. **Gecə yarısı köç.** Pəncərədə gecə, küçədə fənər, telefon işığı → 7/24 gələn furqon, səhər yığılmış ev.
-9. **Soyuducu.** Yatırdılıb daşınan soyuducu, qapısı açılır, içi dağılır → dik, kəmərli, bükülü daşınma, yeni mətbəxdə işıq yanır.
+3. **Hansı qutuda idi?** Onlarla adsız qutu, gecə, bir şarj cihazı axtarılır → adlanmış qutular, düzgün otaq.
+4. **Ofis bazar ertəsi açılmalıdır.** Sökülmüş kabel və masalar, saat → səhər hazır iş yerləri.
+5. **Güzgü.** Kəmərsiz furqonda sürüşən güzgü → künclük, örtük, kəmər, divarda bütöv güzgü.
+6. **Pianino.** Çarxı sınan pianino pilləkənin başında → yorğan, kəmər, rampa, otaqda ilk not.
+7. **Gecə yarısı köç.** Pəncərədə gecə, küçədə fənər, telefon işığı → 7/24 gələn furqon, səhər yığılmış ev.
+8. **Soyuducu.** Yatırdılıb daşınan soyuducu, qapısı açılır, içi dağılır → dik, kəmərli, bükülü daşınma, yeni mətbəxdə işıq yanır.
 
 ## 2. Hazırlıq
 - `bash yukaz/real/setup.sh` → iş qovluğu `/home/claude/real` (Blender `bpy` pip-dən, HDRI-lər, CC0 səslər). Sonra orada `python3 tex.py` və arxa planda `python3 bake.py` (parket teksturası, ~1 dəq).
-- `lib.py`: materiallar (`m_kraft`, `m_floor`, `m_wood`, `m_porcelain`, `m_tape`, `m_simple`…), `carton` (açılan qapaqlı real qutu, çap), `tape_strip`, `room`, `window_wall`, `world` (HDRI), `sun`, `camera/aim/shake`, `dust`, `render_cfg`. `frac.py`: `fracture` (əyri çatlı qırılma), `Sim` (döşəməyə dəyən bərk cisimlər). `shots.py`: səhnələr (`s1`, `s2`…), `stack`, `books`, `rug_roll`, `plant`, `paper_nest`, `stem`. Yağış dəsti `yagis/wet.py`: yaş asfalt, gölməçə, yağış, sıçrayış, islanan karton, abajur, kitab; `yagis/rbd.py`: Bullet ilə yıxılma; `yagis/shots.py`: furqonun içi, gecə pəncərəsi. Pilləkən dəsti `pilleken/wash.py`: mozaika pillələr, lift qapısı, məhəccər, paltaryuyan (qapısı açılır), yorğan örtük, kəmər, üçtəkərli araba, kafel; `pilleken/shots.py`: `Dents` (əzilmə + boya qopması), `Chips` (pilləyə dəyib sıçrayan qırıntı); `pilleken/rbd.py`: Bullet, parametrlər mühit dəyişəni ilə (başlanğıcda obyekt pilləyə girməsin, yoxsa partlayıb uçur). Yeni obyekti özün modellə, yaxşı alınanı lib-ə əlavə et (mövcud nəticəni dəyişmə).
+- `lib.py`: materiallar (`m_kraft`, `m_floor`, `m_wood`, `m_porcelain`, `m_tape`, `m_simple`…), `carton` (açılan qapaqlı real qutu, çap), `tape_strip`, `room`, `window_wall`, `world` (HDRI), `sun`, `camera/aim/shake`, `dust`, `render_cfg`. `frac.py`: `fracture` (əyri çatlı qırılma), `Sim` (döşəməyə dəyən bərk cisimlər). `shots.py`: səhnələr (`s1`, `s2`…), `stack`, `books`, `rug_roll`, `plant`, `paper_nest`, `stem`. Yağış dəsti `yagis/wet.py`: yaş asfalt, gölməçə, yağış, sıçrayış, islanan karton, abajur, kitab; `yagis/rbd.py`: Bullet ilə yıxılma; `yagis/shots.py`: furqonun içi, gecə pəncərəsi. Pilləkən dəsti `pilleken/wash.py`: mozaika pillələr, lift qapısı, məhəccər, paltaryuyan (qapısı açılır), yorğan örtük, kəmər, üçtəkərli araba, kafel; `pilleken/shots.py`: `Dents` (əzilmə + boya qopması), `Chips` (pilləyə dəyib sıçrayan qırıntı); `pilleken/rbd.py`: Bullet, parametrlər mühit dəyişəni ilə (başlanğıcda obyekt pilləyə girməsin, yoxsa partlayıb uçur). Televizor dəsti `televizor/tv.py`: televizor (`off`/`br` sınıq/`ok` işləyən ekran, ayaqlar, arxa panel), pult, qapı, daş plitə, palıd/qoz, köpük künclük; `televizor/shots.py`: `Bits` (şüşə qırıntısı), `strip` (tədricən çəkilən kəmər). Yeni obyekti özün modellə, yaxşı alınanı lib-ə əlavə et (mövcud nəticəni dəyişmə).
 - Hər gün `yukaz/real/<id>/` qovluğu: `shots.py`, `audio.py`, `comp.py`, `tex.py` dəyişiklikləri (skriptlər; şəkil, wav, mp4 yox).
 
 ## 3. Realizm üçün 12 üsul (hamısı olmalıdır)
@@ -32,7 +31,7 @@ Displacement · Blender modelləmə (real ölçülər, metrlə) · Instancing ·
 Əlavə: dayaz fokus, yüngül əl kamerası titrəməsi, hərəkət bulanıqlığı (motion blur), pəncərədən düşən günəş, kiçik qüsurlar (cızıq, qabarma, əyri qutu). Hər səhnədə real fizika: heç nə bir-birinin içindən keçmir.
 
 ## 4. Render, səs, montaj
-- Sınaq: `python3 shots.py s1 0,30,54 360 10` → montaj edib bax, düzəlt, yenidən. Final: `run.sh` (648 px, 12 spp, ~27 s/kadr, 2 nüvə). **Ümumi 3D kadr ≤ 250** (~2 saat), 24 fps, video 14–17 s. Yağışlı/şəffaf səhnə 648 px, 9 spp-də ~42 s/kadr (30.12: 248 kadr ≈ 2 saat 40 dəq). Pilləkən səhnəsi 648 px, 8 spp ~40 s/kadr (31.12: 238 kadr ≈ 2 saat 30 dəq). Geri sarma, donma, təkrar kadr pulsuzdur.
+- Sınaq: `python3 shots.py s1 0,30,54 360 10` → montaj edib bax, düzəlt, yenidən. Final: `run.sh` (648 px, 12 spp, ~27 s/kadr, 2 nüvə). **Ümumi 3D kadr ≤ 250** (~2 saat), 24 fps, video 14–17 s. Yağışlı/şəffaf səhnə 648 px, 9 spp-də ~42 s/kadr (30.12: 248 kadr ≈ 2 saat 40 dəq). Pilləkən səhnəsi 648 px, 8 spp ~40 s/kadr (31.12: 238 kadr ≈ 2 saat 30 dəq). Televizor səhnələri 648 px, 9 spp ~23 s/kadr (01.01: 248 kadr ≈ 1 saat 40 dəq). Geri sarma, donma, təkrar kadr pulsuzdur.
 - Arxa planda işə sal (`setsid nohup`), hər 10 dəqiqədə log-a bax, arada cavabı bitirmə: cavab bitsə proses dayana bilər. Kəsilsə `run.sh`-i yenidən işə sal, hazır kadrları saxlayır.
 - Səs (`audio.py`): real CC0 yazılar + fiziki foley; otaq səsi, zərbə, sürüşmə, karton, lent; sintetik "bip" yox. **Fon musiqisi həmişə var**: hər gün yeni trek (`pick.py` və ya `yukaz/tools/pick_music.py`), həll səhnəsində güclənir, zərbədə kəsilə bilər. `snd.sh` → −14…−15.5 LUFS, pik < −1; `out/wave.png`-ə bax.
 - `comp.py all`: böyütmə, bloom, grading, yazılar, son kart. `comp.py cover`: cover.
