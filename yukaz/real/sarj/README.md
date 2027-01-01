@@ -1,0 +1,2 @@
+"Şarj cihazı hansı qutuda?" (02.01.2027). Əvvəl iş qovluğuna: `televizor/tv.py`, `pilleken/wash.py`, `yagis/wet.py`; vaza `shots.py` → `shots_vaza.py` (paper_nest, frame_art); əlyazma şrifti: npm `@fontsource/caveat-brush` → /home/claude/fnt/caveat-brush (Ə, ə, ı, ğ, ş var; `pip install brotli`).
+Sıra: tex.py → bake.py → tex4.py (telefon ekranları, etiketlər, logo2) → shots.py (run.sh: 648 px, 9 spp, ~36 s/kadr, 250 kadr ≈ 2 saat 25 dəq) → snd.sh (televizor/) → comp.py all | cover.
